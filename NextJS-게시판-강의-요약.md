@@ -48,4 +48,29 @@ export { connectDB }
 ```
 입력
 
-9. 
+9. NextJS는 개발 중 저장하면 거의 모든 JS파일을 읽고 지나가기 때문에 저장할 때마다 DB에 connect될 우려가 있음. 따라서 
+```
+if (process.env.NODE_ENV === 'development') {
+  if (!global._mongo) {
+    global._mongo = new MongoClient(url).connect()
+  }
+  connectDB = global._mongo
+} else {
+  connectDB = new MongoClient(url).connect()
+}
+```
+를 넣는 것
+
+10. db를 사용할 파일에 가서
+```
+const client = await connectDB
+const db = client.db("forum")
+```
+를 입력해 사용하면 된다.
+
+컬렉션의 모든 document를 꺼내오려면...
+```
+await db.collection('post').find().toArray()
+```
+
+DB 입출력 코드는 server component 안에서만 사용하는 것이 좋다. client component에서 사용하게 될 경우 사용자가 데이터베이스에서 온 날것의 자료를 그대로 열람할 수 있게 되기 때문.
