@@ -15,15 +15,13 @@ Allow access from anywhere를 사용하거나 신뢰할 수 있는 IP를 추가
 
 # 2. NextJS에서 데이터베이스 사용하기
 1. 터미널에 npm install mongodb
-2. 서버 컴포넌트 안에
+2. 서버 컴포넌트 안에 아래 코드 작성
 
-> ```
-> const client = await MongoClient.connect('DB접속URL~~')
-> const db = client.db("데이터베이스이름")
-> db.collection().어쩌구~
-> ```
-
-작성
+```
+const client = await MongoClient.connect('DB접속URL~~')
+const db = client.db("데이터베이스이름")
+db.collection().어쩌구~
+```
 
 3. 아까 만든 Cluster로 돌아와서 connect를 눌러 Drivers 선택
 4. 중간에 나오는 url 복사
