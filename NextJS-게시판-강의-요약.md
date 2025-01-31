@@ -73,4 +73,4 @@ const db = client.db("forum")
 await db.collection('post').find().toArray()
 ```
 
-DB 입출력 코드는 server component 안에서만 사용하는 것이 좋다. client component에서 사용하게 될 경우 사용자가 데이터베이스에서 온 날것의 자료를 그대로 열람할 수 있게 되기 때문.
+DB 입출력 코드는 server component 안에서만 사용하는 것이 좋다. client component에서 사용하게 될 경우 사용자가 데이터베이스에 정보를 요청하는 코드들을 그대로 열람할 수 있게 되기 때문. 보안의 문제가 있다.
