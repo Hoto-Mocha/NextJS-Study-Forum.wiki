@@ -72,3 +72,37 @@ await db.collection('post').find().toArray()
 ```
 
 DB 입출력 코드는 server component 안에서만 사용하는 것이 좋다. client component에서 사용하게 될 경우 사용자가 데이터베이스에 정보를 요청하는 코드들을 그대로 열람할 수 있게 되기 때문. 보안의 문제가 있다.
+
+# 2. 혼자서 코드짜는 방법
+1. 사이트가 어떤 기능을 하는지 상세히 정리
+2. 기능이 어떤 식으로 동작하는지 한글로 상세히 정리
+3. 정리해 놓은 것을 코드로 번역
+모르는 것이 무엇인지 모르면 질문에 대한 답도 추상적일 수밖에 없다. 정확하게 내가 모르는 것을 파악하고 그것에 대한 해답을 찾는 것이 빠르게 문제를 해결하는 길이다.
+
+# 3. db에서 데이터 가져오기
+- util/database.js
+```
+import { MongoClient } from 'mongodb'
+const url = 'DB 접속 URL'
+let connectDB
+
+if (process.env.NODE_ENV === 'development') {
+  if (!global._mongo) {
+    global._mongo = new MongoClient(url).connect()
+  }
+  connectDB = global._mongo
+} else {
+  connectDB = new MongoClient(url).connect()
+}
+export { connectDB }
+```
+
+- 데이터를 가져올 페이지의 page.js
+```
+import { connectDB } from "@/util/database"
+
+export default async function Page() {
+    const db = (await connectDB).db("db 이름")
+    let result = await db.collection('컬렉션 이름').find().toArray()
+}
+```
