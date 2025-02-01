@@ -106,3 +106,21 @@ export default async function Page() {
     let result = await db.collection('컬렉션 이름').find().toArray()
 }
 ```
+
+# 4. 상세 페이지 만들기
+/detail/1, /detail/2, /detail/3 이런 식으로 만드려면 Dynamic Route를 사용
+
+/detail/[작명] 경로로 폴더를 생성 후 그 하위에 page.js를 생성
+
+그렇게 하면 /detail/ 뒤에 아무거나 넣어도 해당 page.js를 보여 준다.
+
+그 다음 findOne을 이용해 `title: "안녕"`인 데이터를 데이터베이스에서 한 개 찾아 온다.
+```
+const db = (await connectDB).db("forum")
+let result = await db.collection('post').findOne({title: '안녕'})
+```
+다만 `title`이 '안녕'인 게시물이 중복될 수도 있기 때문에, 각 데이터마다 고유하게 가진 `ObjectId`를 사용해서 가져올 수도 있다.
+```
+const db = (await connectDB).db("forum")
+let result = await db.collection('post').findOne({_id: new ObjectId('679c7287c66ca5aa14ac8197')})
+```
