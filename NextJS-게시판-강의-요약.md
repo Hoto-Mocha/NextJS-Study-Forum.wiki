@@ -124,3 +124,37 @@ let result = await db.collection('post').findOne({title: '안녕'})
 const db = (await connectDB).db("forum")
 let result = await db.collection('post').findOne({_id: new ObjectId('679c7287c66ca5aa14ac8197')})
 ```
+유저가 URL에 적은 값을 가지고 오려면 function의 파라미터에 props를 적고, 다음과 같이 사용한다.
+```
+const params = await props.params
+console.log(params.작명)
+```
+이 때 작명은 폴더를 만들 때 대괄호 안에 넣었던 단어이다.
+# 5. 동적 페이지 전환
+버튼을 눌렀을 때 페이지 전환이 빠르게 되게 하고 싶다면 useRouter를 사용할 수 있다.
+```
+'use client'
+
+import { useRouter } from "next/navigation"
+
+export default function DetailLink() {
+    let router = useRouter()
+    return (
+        <button onClick={() => {router.push('/')}}>버튼</button>
+    )
+}
+```
+- `router.push('경로')`를 사용해 페이지를 동적으로(새로고침 없이) 이동시킬 수 있다.
+- `router.back()`을 사용해 뒤로가기를 사용할 수 있다.
+- `router.forward()`를 사용해 앞으로 가기를 사용할 수 있다.
+- `router.refresh()`를 사용해 변동이 있는 HTML만 새로고침(soft refresh)을 사용할 수 있다.
+- `router.prefetch('경로')`를 사용해 해당 경로를 미리 불러올 수 있다.
+useRouter는 클라이언트 컴포넌트 내에서만 작동하기 때문에, 서버 컴포넌트에서 사용하려면 useRouter를 사용하는 클라이언트 컴포넌트를 하나 만든 후 서버 컴포넌트에서 해당 컴포넌트를 불러와서 사용하면 된다.
+
+Link 태그에도 prefetch 기능이 내장되어 있다. 차이점은 `router.prefetch`는 읽히는 즉시 페이지를 미리 불러오지만, Link 컴포넌트는 화면에 Link 컴포넌트가 보이는 순간 페이지를 불러온다.
+
+Link 태그의 경우 보이는 즉시 페이지를 미리 불러오기 때문에, 굳이 방문하지 않을 페이지를 미리 로드하는 성능 문제가 발생할 수 있다. 이 경우 Link 컴포넌트의 prefetch 속성을 false로 바꾸면 해결할 수 있다.
+
+- usePathname()을 사용하면 현재 URL를 출력할 수 있다.
+- useSearchParams()를 사용하면 Search parameter(쿼리 스트링)를 출력할 수 있다.
+- useParams()를 사용하면 유저가 [dynamic route]에 입력한 것을 출력할 수 있다.
