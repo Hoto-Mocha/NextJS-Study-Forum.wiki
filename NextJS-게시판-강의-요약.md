@@ -230,6 +230,22 @@ if (요청.method == 'GET') {} //GET 메소드로 요청한 경우
 ```
 응답.redirect(302, '경로')
 ```
+DB에 document 하나 발행하는 방법: insertOne()
+```
+const db = (await connectDB).db("forum")
+await db.collection('post').insertOne(req.body)
+```
+DB 에러 예외처리
+```
+try {
+    const db = (await connectDB).db("forum")
+    await db.collection('post').insertOne(req.body)
+    return res.redirect(302, '/list')
+} catch (error) {
+    DB 에러시 실행할 코드
+}
+```
+
 
 
 
