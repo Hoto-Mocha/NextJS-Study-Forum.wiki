@@ -158,3 +158,9 @@ Link 태그의 경우 보이는 즉시 페이지를 미리 불러오기 때문�
 - usePathname()을 사용하면 현재 URL를 출력할 수 있다.
 - useSearchParams()를 사용하면 Search parameter(쿼리 스트링)를 출력할 수 있다.
 - useParams()를 사용하면 유저가 [dynamic route]에 입력한 것을 출력할 수 있다.
+# 6. 글 작성 기능(서버 기능)
+1. 글작성 페이지 필요
+2. 버튼 누르면 작성한 글 DB에 저장 -> 유저가 공백만을 보내거나 javascript 문장을 적어서 보내면 위험할 수 있다
+> 유저와 DB 사이에 프로그램을 둬서 검사하는 과정을 두어 해결(3-tier architecture) - 이 프로그램을 서버(server)라고 부른다.
+
+
