@@ -330,6 +330,13 @@ contentId를 통해 DB에서 수정하길 원하는 게시물을 찾고, newCont
 
 -> 수정기능 완성
 
+링크에 생기는 밑줄을 제거하고 싶으면
+```
+a {
+  text-decoration: none;
+}
+```
+을 css에 추가하면 된다.
 
 
 
