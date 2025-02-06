@@ -337,7 +337,7 @@ a {
   text-decoration: none;
 }
 ```
-을 css에 추가하면 된다.
+을 css에 추가하면 된다. 색상도 검은색으로 하고 싶다면 `color: black;`을 추가하자.
 
 
 
