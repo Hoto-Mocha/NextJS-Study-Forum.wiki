@@ -246,7 +246,90 @@ try {
 }
 ```
 
-### 7. 
+### 7. 수정 페이지 만들기
+수정 페이지에 필요한 기능들
+1. 글마다 수정버튼 만들고, 수정버튼 누르면 수정 페이지로 이동
+2. 수정페이지 만들기(글 가져와서 채워 놔야 함)
+3. 발행 버튼 누르면 DB에 있는 글 수정
+먼저 수정 페이지의 URL은 /edit/[게시글 id]로 설정
+
+1번을 수행하기 위해 수정 버튼을 제작 - detail페이지에 있는 page.js를 다음과 같이 수정
+```
+export default async function Detail(props) {
+    const params = await props.params
+
+    const db = (await connectDB).db("forum")
+    let result = await db.collection('post').findOne({
+        _id: new ObjectId(params.id)
+    })
+    return (
+        <div>
+            <h4>상세페이지</h4>
+            <h4>{result.title}</h4>
+            <p>{result.content}</p>
+            <Link href={`/edit/${params.id}`}>
+                <h4>수정</h4>
+            </Link>
+        </div>
+    )
+}
+```
+
+2번을 수행하기 위해 수정페이지 생성 - `/edit/[id]` 폴더를 만든 후 page.js에 다음과 같은 코드 작성
+```
+import { connectDB } from "@/util/database"
+import { ObjectId } from "mongodb"
+
+export default async function Edit(props) {
+    const params = await props.params
+
+    const db = (await connectDB).db("forum")
+    let result = await db.collection('post').findOne({
+        _id: new ObjectId(params.id)
+    })
+    
+    return (
+        <div className="p-20">
+            <h4>글작성</h4>
+            <form action="/api/edit" method="POST">
+                <input type="hidden" name="contentId" defaultValue={params.id}></input>
+                <input name="title" placeholder="글 제목..." defaultValue={result.title}></input>
+                <input name="content" placeholder="글 내용..." defaultValue={result.content}></input>
+                <button type="submit">수정완료</button>
+            </form>
+        </div>
+    )
+}
+```
+대부분 write 페이지에서 가져왔으며, input에 들어가는 기본 값만 변경. 그리고 DB에 이미 있는 글을 찾기 위해 게시글의 ID를 가져옴
+
+3번을 수행하기 위해 /pages/api/edit.js 생성 후 다음과 같은 코드 작성
+```
+import { connectDB } from "@/util/database"
+import { ObjectId } from "mongodb"
+
+export default async function handler(req, res) {
+    if (req.method == 'POST') {
+        console.log(req.body)
+        let newContent = {
+            title: req.body.title,
+            content: req.body.content
+        }
+        if (req.body.title == '') {
+            return res.status(500).json('너 왜 제목 안씀')
+        }
+        const db = (await connectDB).db("forum")
+        await db.collection('post').updateOne({_id: new ObjectId(req.body.contentId)}, {$set: newContent})
+        return res.redirect(302, '/list')
+    }
+}
+```
+edit 페이지에서 post로 요청을 보내면 요청의 body에 contentId, title, content키와 그 값이 담겨진 채로 전달됨(form 태그 안에 있던 input들의 name)
+
+contentId를 통해 DB에서 수정하길 원하는 게시물을 찾고, newContent라는 새로운 게시물로 DB에 있는 게시물을 덮어씌움
+
+-> 수정기능 완성
+
 
 
 
