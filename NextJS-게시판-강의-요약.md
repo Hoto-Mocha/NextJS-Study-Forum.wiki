@@ -339,6 +339,29 @@ a {
 ```
 을 css에 추가하면 된다. 색상도 검은색으로 하고 싶다면 `color: black;`을 추가하자.
 
+# 8. 네비게이션 바 만들기
+layout.js에서 `{children}` 위에 다음과 같은 HTML을 작성했다.
+```
+<div className="navbar">
+  <Link href={'/'}>Forum</Link>
+  <Link href={'/list'}>📄List</Link>
+</div>
+```
+css도 추가했다.
+```
+.navbar {
+  padding: 20px;
+  background-color: lightslategray;
+}
+
+.navbar a {
+  margin: 6px;
+  color: white;
+  font-weight: bold;
+  font-size: 20px;
+}
+```
+이렇게 하면 사이트의 어느 페이지에서든 네비게이션 바가 보이게 된다.
 
 
 
