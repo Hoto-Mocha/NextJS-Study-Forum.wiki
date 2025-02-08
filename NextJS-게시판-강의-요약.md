@@ -73,13 +73,13 @@ await db.collection('post').find().toArray()
 
 DB 입출력 코드는 server component 안에서만 사용하는 것이 좋다. client component에서 사용하게 될 경우 사용자가 데이터베이스에 정보를 요청하는 코드들을 그대로 열람할 수 있게 되기 때문. 보안의 문제가 있다.
 
-# 2. 혼자서 코드짜는 방법
+# 3. 혼자서 코드짜는 방법
 1. 사이트가 어떤 기능을 하는지 상세히 정리
 2. 기능이 어떤 식으로 동작하는지 한글로 상세히 정리
 3. 정리해 놓은 것을 코드로 번역
 모르는 것이 무엇인지 모르면 질문에 대한 답도 추상적일 수밖에 없다. 정확하게 내가 모르는 것을 파악하고 그것에 대한 해답을 찾는 것이 빠르게 문제를 해결하는 길이다.
 
-# 3. db에서 데이터 가져오기
+# 4. db에서 데이터 가져오기
 - util/database.js
 ```
 import { MongoClient } from 'mongodb'
@@ -107,7 +107,7 @@ export default async function Page() {
 }
 ```
 
-# 4. 상세 페이지 만들기
+# 5. 상세 페이지 만들기
 /detail/1, /detail/2, /detail/3 이런 식으로 만드려면 Dynamic Route를 사용
 
 /detail/[작명] 경로로 폴더를 생성 후 그 하위에 page.js를 생성
@@ -130,7 +130,7 @@ const params = await props.params
 console.log(params.작명)
 ```
 이 때 작명은 폴더를 만들 때 대괄호 안에 넣었던 단어이다.
-# 5. 동적 페이지 전환
+# 6. 동적 페이지 전환
 버튼을 눌렀을 때 페이지 전환이 빠르게 되게 하고 싶다면 useRouter를 사용할 수 있다.
 ```
 'use client'
@@ -158,7 +158,7 @@ Link 태그의 경우 보이는 즉시 페이지를 미리 불러오기 때문�
 - usePathname()을 사용하면 현재 URL를 출력할 수 있다.
 - useSearchParams()를 사용하면 Search parameter(쿼리 스트링)를 출력할 수 있다.
 - useParams()를 사용하면 유저가 [dynamic route]에 입력한 것을 출력할 수 있다.
-# 6. 글 작성 기능(서버 기능)
+# 7. 글 작성 기능(서버 기능)
 1. 글작성 페이지 필요
 2. 버튼 누르면 작성한 글 DB에 저장 -> 유저가 공백만을 보내거나 javascript 문장을 적어서 보내면 위험할 수 있다
 > 유저와 DB 사이에 프로그램을 둬서 검사하는 과정을 두어 해결(3-tier architecture) - 이 프로그램을 서버(server)라고 부른다.
@@ -246,7 +246,7 @@ try {
 }
 ```
 
-# 7. 수정 페이지 만들기
+# 9. 수정 페이지 만들기
 
 수정 페이지에 필요한 기능들
 1. 글마다 수정버튼 만들고, 수정버튼 누르면 수정 페이지로 이동
@@ -367,7 +367,7 @@ css도 추가했다.
 ```
 이렇게 하면 사이트의 어느 페이지에서든 네비게이션 바가 보이게 된다.
 
-# 9. 삭제 기능 만들기
+# 10. 삭제 기능 만들기
 JS가 필요한 부분은 클라이언트 컴포넌트로 만들어야 하는데, JS가 사용되는 페이지의 모든 부분을 'use client'로 바꾸지 말고, JS가 필요한 부분만 클라이언트 컴포넌트로 만들어서 따로 분리하는 것이 서버 컴포넌트를 더 많이 사용하는 길이 된다.
 
 클라이언트 컴포넌트에서 DB 데이터를 얻고 싶으면 DB를 직접 조작하는 코드를 넣지 말고 useEffect()를 통해 서버에 부탁해서(GET요청 등) DB 데이터를 가져오는 식으로 작성하는 것이 보안상 바람직하다. 다만 이 경우 검색 노출이 어려울 수도 있다. 왜냐하면 useEffect()는 HTML부터 유저에게 보여주고 나서 실행되기 때문이다.
@@ -382,6 +382,7 @@ props 문법을 사용할 때, 함수 파라미터에 `props` 대신 `{부모 �
 
 서버에 요청을 보낼 때는 form 태그를 통해 보낼 수도 있지만, Ajax를 활용해서 서버로 요청을 보낼 수도 있다.
 
+# 11. Ajax
 Ajax 요청은 클라이언트 컴포넌트 안에서만 사용 가능하며, fetch()라는 함수를 사용한다.
 ```
 <span onClick={() =>
@@ -397,7 +398,43 @@ fetch('/api/delete').then(() => {
 })
 ```
 
+POST 요청은 fetch('/URL', {method:'POST'}
 
+POST 요청에 데이터를 포함할 때에는 fetch('/URL', {method:'POST', body:'데이터'}
+
+만약 object나 array 데이터를 전송하려 할 때에는 반드시 JSON.stringify()작업을 수행해야 한다. 문자열이나 숫자만 보낼 수 있기 때문
+
+DELETE 요청 시 데이터가 전송되지 않으면 POST 요청으로 해도 된다.
+
+Ajax 요청 완료 시 서버가 res.status().json()을 통해 보낸 데이터를 출력할 경우 다음과 같이 작성한다.
+```
+fetch('/api/delete', {
+    method:'DELETE',
+    body:JSON.stringify({contentId: id})
+}).then((r) => {
+    return r.json()
+}).then((r) => {
+    console.log(r)
+})
+```
+
+Ajax 에러처리는 다음과 같이 작성한다.
+```
+fetch('/URL')
+.then((r)=>{
+  if(r.status == 200) {
+    return r.json()
+  } else {
+    //서버가 에러코드전송시 실행할코드
+  }
+})
+.then((result)=>{ 
+  //성공시 실행할코드
+}).catch((error)=>{
+  //인터넷문제 등으로 실패시 실행할코드
+  console.log(error)
+})
+```
 
 
 
