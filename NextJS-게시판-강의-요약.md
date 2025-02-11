@@ -436,10 +436,36 @@ fetch('/URL')
 })
 ```
 
+# 12. 애니메이션
+어떠한 요소의 투명도를 제어하는 css 속성은 `opacity`로, 0~1의 값을 가진다.
 
+어떠한 요소의 css가 변경될 때 몇 초에 걸쳐서 바뀌게 하고 싶다면 `transition` 속성을 사용하면 된다.
+```
+opacity: 1;
+transition: all 1s;
+```
+투명도가 1이고, 모든 속성이 변화할 때 1초에 걸쳐서 변화하게 하는 css이다.
 
+이벤트 리스너에 들어가는 익명 함수에 파라미터를 하나 넣을 수 있는데, 이 파라미터의 target은 이벤트가 발생한 HTML 요소를 가리킨다.
 
+target.parentElement는 해당 HTML의 부모 요소를 가리키게 된다.
+```
+<span onClick={(e) => {
+    e.target.parentElement.style.display = 'none'
+}>ABC<span/>
+```
 
+# 13. query string 사용
+URL 작성 시 뒤에 `?`를 붙이고 `데이터이름=값` 이렇게 적으면 서버로 데이터를 전송할 수 있다.
+```
+/url?a=1&b=2&c=3
+```
+물음표 뒤에 오슨 것을 쿼리스트링이라 한다.
+
+서버 측에서는 `요청.query`를 통해 쿼리스트링에 있는 데이터를 뽑아볼 수 있다.
+
+query string의 장점
+> 간단함, GET요청도 데이터 전송 가능
 
 
 
