@@ -478,9 +478,76 @@ query string의 단점
 
 `아무거나` 부분에 `데이터`를 넣게 되면 서버에서 요청.query를 출력했을 때 `{'이름' : '데이터'}`를 확인할 수 있다.
 
+# 15. 사이트 배포
+터미널에 빌드 명령어 입력
+```
+npm run build
+```
+빌드된 파일을 클라우드에 올리고, 실행하려면 실행 명령어 입력
+```
+npm run start
+```
+웹사이트를 빌드하면 어떤 페이지들을 만들었는지 로그가 나온다.
 
+동그라미 기호(ㅇ)와 f 기호(ƒ)가 있음
+- 동그라미 기호(ㅇ): static rendering
+- f 기호(ƒ): dynamic rendering
 
+static rendering
+> 빌드 명령어를 입력하면 HTML 페이지를 만들어 줌
+>
+> 만들어진 HTML 페이지를 그대로 플레이어에게 제공
+>
+> 페이지 안에 기능 없음
+> 
+> 미리 페이지 완성본을 만들어 놨기 때문에 전송이 빠름
 
+dynamic rendering
+> 유저가 페이지 접속마다 html 새로 만들어서 보내줌
+>
+> fetch(), useSearchParams(), cookies(), headers() [dynamic route], 등을 사용하면 dynamic rendering 방식으로 페이지 생성, 그 외에는 자동으로 static rendering
+>
+> 유저가 접속할 때마다 HTML을 새로 그려야 하기 때문에 서버 및 DB 부담이 심해진다.
+>
+> dynamic rendering 페이지에서 서버 자원을 절약하기 위해 캐싱 기능을 사용할 수 있다.
+
+DB에서 데이터를 받아서 유저에게 제공하는 페이지 같은 경우 매번 HTML을 새로 그려줘야 하기 때문에, dynamic rendering이 되어야 하는데, static rendering이 되는 경우가 있다.
+
+테스트를 위해 `npm run start`를 입력해 빌드한 웹사이트를 실행해 볼 수 있다.
+
+static rendering 페이지를 dynamic rendering으로 바꾸려면 예약된 변수 dynamic을 수정해 주면 된다.
+```
+export const dynamic = 'force-dynamic'
+```
+반대로 dynamic rendering 페이지를 static rendering으로 바꿀 수도 있다.
+```
+export const dynamic = 'force-static'
+```
+- 캐싱 : 결과를 잠깐 저장해 두고 재사용
+- 페이지 캐싱 : 페이지 완성본을 잠깐 저장해 두고 재사용
+- GET 요청 결과 캐싱 : GET 요청 결과를 잠깐 저장해 두고 재사용
+```
+await fetch('/URL', {cache: 'force-cache'}) //URL에 GET 요청한 결과를 캐싱 가능
+```
+사실 `await fetch('/URL')`만 써도 캐싱이 가능하다.
+```
+await fetch('/URL') //URL에 GET 요청한 결과를 캐싱 가능
+```
+반대로 실시간 데이터가 중요해서 캐시를 사용하지 않아야 할 경우
+```
+await fetch('/URL', {cache: 'no-store'}) //URL에 GET 요청한 결과를 캐싱하지 않음
+```
+일정 시간마다 캐싱된 데이터를 갱신할 수도 있다.
+```
+await fetch('/URL', {next: {revalidate: 60}}) //60초마다 캐싱된 데이터 갱신
+```
+DB 출력 결과 캐싱하기
+1. DB 출력 결과를 제공하는 api를 만들고 해당 URL에 fetch() 사용
+2. revalidate 예약 변수를 사용해 페이지 단위 캐싱 사용 가능
+```
+export const revalidate = 60 //60초 동안 페이지 캐싱
+```
+페이지를 캐싱해 놓으면 누군가 페이지를 다시 접속해도 HTML을 새로 그리지 않고 캐싱된 페이지를 보여 준다.
 
 
 
