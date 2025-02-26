@@ -606,7 +606,7 @@ NextJS는 Auth.js나 NextAuth.js라는 라이브러리가 존재하기 때문에
 - DB adapter
 선택해서 구현 가능
 
-# 17. Auth.js 사용한 소셜로그인
+# 18. Auth.js 사용한 소셜로그인
 github.com에 로그인한 후 Settings -> Developer Settings를 가면 여러 가지 애플리케이션을 만들 수 있는데, 이것이 소셜로그인 허락 받는 과정 같은 것이다.
 
 OAuth 애플리케이션을 생성해 URL에 홈페이지의 URL 혹은 개발 중이라면 `http://localhost:3000/`을 입력하고 생성한 후에 발급된 클라이언트 ID와 Secret을 저장해 둔다.
@@ -657,8 +657,19 @@ export default function LoginBtn() {
 ```
 마찬가지로 `signOut()` 함수를 사용하면 로그아웃 버튼 또한 만들 수 있다.
 
+로그인을 하고 나면 로그인이 되었다는 사실을 유저에게 보여줄 필요가 있다.
+
+로그인된 유저 정보 출력을 하는 방법은 `getServerSession()`이라는 함수를 사용해서 서버컴포넌트, 서버기능 안에서 유저 정보를 얻을 수 있다. 이 함수는 비동기 함수이므로 await을 붙여서 사용해야 한다.
+
+함수의 파라미터에는 `/pages/api/auth/[...nextauth].js` 에 있는 `authOptions`를 그대로 넣어 주면 된다.
+```
+await getServerSession(authOptions)
+```
+함수 사용 시 현재 로그인 된 유저이름, 이메일 등을 반환한다.
 
 
+
+# 19.
 
 
 
