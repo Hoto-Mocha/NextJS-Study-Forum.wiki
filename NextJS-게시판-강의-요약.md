@@ -606,6 +606,57 @@ NextJS는 Auth.js나 NextAuth.js라는 라이브러리가 존재하기 때문에
 - DB adapter
 선택해서 구현 가능
 
+# 17. Auth.js 사용한 소셜로그인
+github.com에 로그인한 후 Settings -> Developer Settings를 가면 여러 가지 애플리케이션을 만들 수 있는데, 이것이 소셜로그인 허락 받는 과정 같은 것이다.
+
+OAuth 애플리케이션을 생성해 URL에 홈페이지의 URL 혹은 개발 중이라면 `http://localhost:3000/`을 입력하고 생성한 후에 발급된 클라이언트 ID와 Secret을 저장해 둔다.
+
+`callback url`은 로그인을 하고 나면 어느 URL로 돌아갈 것인지를 설정해 주는 url이다.
+
+프로젝트의 터미널에서 `npm install next-auth`를 입력해 NextAuth를 설치한 후 `/pages/api/`폴더에 `auth/[...nextauth].js` 경로로 파일을 생성
+
+이후 아래 코드를 붙여넣어 사용하면 준비 완료.
+```
+import NextAuth from "next-auth";
+import GithubProvider from "next-auth/providers/github";
+
+export const authOptions = {
+  providers: [
+    GithubProvider({
+      clientId: 'Github에서 발급받은ID',
+      clientSecret: 'Github에서 발급받은Secret',
+    }),
+  ],
+  secret : 'jwt생성시쓰는암호'
+};
+export default NextAuth(authOptions); 
+```
+`GithubProvider` 부분은 깃허브 로그인을 구현하기 위한 정보로, 다른 소셜로그인을 구현할 것이라면 이 부분을 바꾸거나 추가하면 되는 것이다.
+
+자세한 사용법은 [NextAuth 설명서](https://next-auth.js.org/getting-started/example)에 나와 있을 것이다.
+
+소셜로그인은 JWT 방식을 사용하기 때문에 JWT를 만들 때 쓰는 암호 또한 입력해 두어야 한다.
+
+암호는 길고 복잡하게, 규칙성 없이 아무렇게나 만드는 것이 좋다.
+
+로그인 페이지를 만들기 위해서는 로그인 페이지로 가는 버튼을 만들면 되는데, 버튼의 콜백함수에 nextauth 라이브러리에서 제공하는 함수 `signIn()`을 사용하면 된다.
+`<button onClick={ signIn() }>로그인</button>`
+그러나 layout.js 바로 안에서는 서버 측 렌더링으로 작동하기 때문에, `<button onClick={ signIn() }>로그인</button>`과 같이 js를 사용할 수 없으므로 이 버튼을 포함하는 클라이언트 컴포넌트를 만들어서 불러오면 될 것이다.
+
+클라이언트 컴포넌트:
+```
+'use client'
+
+import { signIn } from 'next-auth/react'
+
+export default function LoginBtn() {
+    return (
+        <button onClick={() => { signIn() }}>로그인</button>
+    )
+}
+```
+마찬가지로 `signOut()` 함수를 사용하면 로그아웃 버튼 또한 만들 수 있다.
+
 
 
 
