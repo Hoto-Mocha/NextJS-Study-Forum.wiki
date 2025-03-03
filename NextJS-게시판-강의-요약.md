@@ -721,4 +721,31 @@ let session = await getServerSession(authOptions)
 ```
 let session = await getServerSession(req, res, authOptions)
 ```
+유저의 이메일을 출력하고 싶으면
+```
+console.log(session.user.email)
+```
+을 입력하면 되는데, 로그인이 안 되어 있으면 session이 비어있을 것이기 때문에 에러가 발생할 수 있음. 따라서 조건문을 통해 예외 처리를 해주는 것이 좋다.
+```
+if (session) {
+    req.body.auther = session.user.email
+    
+    if (req.method == 'POST') {
+        console.log(req.body)
+        if (req.body.title == '') {
+            return res.status(500).json('너 왜 제목 안씀')
+        }
+        const db = (await connectDB).db("forum")
+        await db.collection('post').insertOne(req.body)
+        return res.redirect(302, '/list')
+    }
+}
+```
+
+
+
+
+# 21.
+
+
 
