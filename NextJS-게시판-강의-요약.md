@@ -667,10 +667,58 @@ await getServerSession(authOptions)
 ```
 함수 사용 시 현재 로그인 된 유저이름, 이메일 등을 반환한다.
 
+# 19. Session 방식 로그인 구현
+Next-Auth.js 라이브러리는 JWT 방식을 사용하기 때문에 session 방식 로그인을 구현하기 위해서는 DB adapter를 사용해야 한다.
 
+DB adapter 사용 시:
+1. 첫 로그인 시 자동 회원 가입(DB에 보관)
+2. 로그인 시 DB에 세션 정보 보관
+3. 현재 로그인 된 유저 정보가 필요하면 DB에서 조회한다.
 
-# 19.
+DB adapter 설치:
+```
+npm install @next-auth/mongodb-adapter
+```
+설치하다 에러가 발생하는 경우
+```
+npm uninstall mongodb
+npm install mongodb@4
+```
+어댑터 사용을 위해서는 pages/api/auth/[...nextauth].js에 있는 authOptions에 다음 속성을 추가
+```
+adapter : MongoDBAdapter(connectDB)
+```
+mongodb가 아니라 다른 DB를 사용하는 경우 그것에 맞는 어댑터를 찾아서 설치하면 된다.
 
+어댑터를 적용했다면 로그인 시 mongodb에 test 데이터베이스와 그 안에 accounts, sessions, users 컬렉션이 생길 것이다.
+1. sessions: 현재 로그인 된 유저의 세션 정보를 저장
+2. users: 가입된 유저 정보
+3. accounts: 가입된 유저의 계정 정보
+유저들끼리의 구분은 email로 한다. email이 같은 경우 같은 유저로 간주한다.
 
+다른 데이터베이스(기본은 test)에 유저 정보를 저장하려면 데이터베이스 url을 수정하면 된다.
 
+@/util/database.js
+```
+const url = mongodb+srv://admin:어쩌구@cluster0.rn1p7.mongodb.net/데이터베이스이름?retryWrites=true&w=majority&appName=Cluster0
+```
+
+# 20. 본인이 쓴 글만 삭제하는 기능 구현하기
+기존 삭제 기능
+> 누가 삭제 요청하면 그냥 삭제해 줌
+신규 삭제 기능
+> 누가 삭제 요청 하면 요청자 == 글쓴이 비교한 후 맞으면 삭제해 줌
+
+먼저 글 발행 시 글쓴이 정보도 저장해야 한다.
+
+유저 정보를 유저가 직접 보내게 하면 변조의 위험이 있기 때문에 서버에서 꺼내 쓰는 것이 바람직하다.
+
+현재 로그인된 유저 정보를 꺼내 쓰는 법:
+```
+let session = await getServerSession(authOptions)
+```
+서버기능에서 getServerSession을 사용할 경우 요청과 응답도 파라미터에 넣어 줘야 한다.
+```
+let session = await getServerSession(req, res, authOptions)
+```
 
